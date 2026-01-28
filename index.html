@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Julieta ❤️</title>
+    <style>
+        :root {
+            --purple-heart: #a855f7;
+            --lantern-gold: rgba(255, 210, 100, 0.8);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #0f0c29;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+
+        /* Contenedor de transiciones verticales */
+        .main-container {
+            width: 100%;
+            height: 200%; /* Dos páginas */
+            display: flex;
+            flex-direction: column;
+            transition: transform 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .page {
+            width: 100%;
+            height: 50%; /* Cada página ocupa la mitad del contenedor (100vh) */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        #starField {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            background: linear-gradient(to bottom, #0f0c29, #1a1a2e, #0f0c29);
+        }
+
+        .lantern {
+            position: absolute;
+            bottom: -60px;
+            background: var(--lantern-gold);
+            border-radius: 4px;
+            box-shadow: 0 0 15px 5px rgba(255, 170, 50, 0.5);
+            animation: rise 12s infinite linear;
+            z-index: 1;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(15deg); opacity: 0; }
+        }
+
+        .heart-container {
+            z-index: 10;
+            position: relative;
+        }
+
+        .main-heart {
+            width: 140px;
+            fill: var(--purple-heart);
+            filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.8));
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Mensajes automáticos */
+        .message {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            z-index: 5;
+            pointer-events: none;
+            text-align: center;
+            animation: autoFloat 5s forwards linear;
+        }
+
+        @keyframes autoFloat {
+            0% { opacity: 0; transform: translate(-50%, 0) scale(0.8); }
+            10% { opacity: 1; }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.2); }
+        }
+
+        /* Carta */
+        .carta-bg {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            width: 80%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            z-index: 20;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .carta-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            white-space: pre-line;
+            text-align: justify;
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 20px;
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--purple-heart);
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="starField"></div>
+
+    <div class="main-container" id="mainContainer">
+        <section class="page">
+            <div class="heart-container">
+                <svg class="main-heart" viewBox="0 0 32 32">
+                    <path d="M16 28.5L14.1 26.6C7.3 20.5 2.8 16.4 2.8 11.5 2.8 7.5 5.9 4.4 10 4.4c2.3 0 4.5 1.1 5.9 2.8 1.4-1.7 3.6-2.8 5.9-2.8 4.1 0 7.2 3.1 7.2 7.1 0 4.9-4.5 9-11.3 15.1L16 28.5z"/>
+                </svg>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+            <p style="margin-top: 40px; opacity: 0.6; font-size: 0.8rem;">Mira los mensajes que tengo para ti...</p>
+        </section>
+
+        <section class="page">
+            <div class="carta-bg">
+                <div class="carta-text" id="cartaTexto">
+                    </div>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.5; font-size: 0.8rem;">Hecho con amor ❤️</p>
+        </section>
+    </div>
+
+    <script>
+        const container = document.getElementById('mainContainer');
+        const fill = document.getElementById('fill');
+        const cartaTexto = document.getElementById('cartaTexto');
+        const starField = document.getElementById('starField');
+
+        const frases = [
+            "Ti amo mutooooo ❤️",
+            "Eres mi tesa favorita ✨",
+            "Julieta, eres mi luz 🕯️",
+            "Más linda que cualquier carro 🏍️",
+            "Eres mi Snoopy humana 🐶",
+            "¡Tú puedes con todo! 💪",
+            "No dejes de brillar, mi niña 🌟",
+            "Amo tu mirada de 'te mataré' 😍",
+            "Eres la persona más hermosa del universo 🌌",
+            "Aquí estaré siempre para ti 🤗",
+            "La musa de mis canciones 🎶",
+            "Eres magia pura ✨",
+            "Mi niña hermosa ❤️"
+        ];
+
+        const textoCarta = `Mi vida sé que últimamente estás muy estresada o aveces sintiendo que no eres tú misma pero quiero que sepas que eres la persona más hermosa del mundo eres toda una tesa y muchas veces las cosas no salen de una pero sé que te van a salir por qué yo confío en ti y te ayudaré en todo lo posible para que esté feliz.
+
+        También sé que es muy complicado el hecho de que estemos juntas pero no por eso me voy a rendir yo te amo mucho demasiado Julieta y estoy dispuesta a esperarte si es necesario y es chistoso por qué recuerdo la primera vez que te conocí con mi súper pensamiento de "Dios que belleza de mujer" y tu mirada de "te mataré" pues nunca pensé que ibas hacer la persona que más amo en todo el universo con la única que quiero estar y vivir muchas cosas lindas así esté tu gallina esa toda metida pero bueno...
+
+        Tú eres a la única que le cantaría una y mil veces así me nerviosee, con la que quiero estar por el resto de mi vida pues tú eres la luz de mis días la melodía y musa de mi poesías y canciones la única que supera totalmente mi fanatismo por los carros motos y snoopy.
+
+        Sé que lo repito mucho y nunca me cansaré de decírtelo: ti amo mutooooooo mi niña hermosa. ❤️`;
+
+        cartaTexto.textContent = textoCarta;
+
+        // Estrellas de fondo
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = '2px'; star.style.height = '2px';
+            star.style.backgroundColor = 'white';
+            starField.appendChild(star);
+        }
+
+        // Linternas de Rapunzel
+        function createLantern() {
+            const lantern = document.createElement('div');
+            lantern.className = 'lantern';
+            lantern.style.width = '20px'; lantern.style.height = '28px';
+            lantern.style.left = Math.random() * 100 + 'vw';
+            starField.appendChild(lantern);
+            setTimeout(() => lantern.remove(), 12000);
+        }
+        setInterval(createLantern, 1000);
+
+        // Lanzar frases automáticamente
+        let indexFrase = 0;
+        const totalFrases = frases.length;
+
+        const intervalFrases = setInterval(() => {
+            if (indexFrase < totalFrases) {
+                const msg = document.createElement('div');
+                msg.className = 'message';
+                msg.textContent = frases[indexFrase];
+                msg.style.left = '50%';
+                msg.style.top = '45%';
+                
+                // Dirección aleatoria
+                const tx = (Math.random() - 0.5) * 350 + 'px';
+                const ty = (Math.random() * -300) - 100 + 'px';
+                msg.style.setProperty('--tx', tx);
+                msg.style.setProperty('--ty', ty);
+
+                document.body.appendChild(msg);
+                
+                indexFrase++;
+                fill.style.width = (indexFrase / totalFrases * 100) + '%';
+                
+                setTimeout(() => msg.remove(), 5000);
+            } else {
+                clearInterval(intervalFrases);
+                // Esperar un poquito y cambiar de página
+                setTimeout(() => {
+                    container.style.transform = 'translateY(-50%)';
+                }, 2000);
+            }
+        }, 2500); // Una frase cada 2.5 segundos
+    </script>
+</body>
+</html>
